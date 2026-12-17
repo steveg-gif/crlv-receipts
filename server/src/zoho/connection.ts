@@ -4,7 +4,7 @@ import { now } from "../db/db.js";
 import { SecretBox } from "../lib/crypto.js";
 import { DemoBooksClient } from "./demo.js";
 import { LiveBooksClient, type TokenProvider } from "./live.js";
-import { refreshAccessToken, type TokenSet } from "./oauth.js";
+import { isTrustedApiDomain, refreshAccessToken, type TokenSet } from "./oauth.js";
 import { type BooksClient, ZohoAuthError, ZohoNotConfiguredError } from "./types.js";
 
 interface ConnRow {
@@ -70,7 +70,7 @@ export class ZohoConnections {
   saveTokens(companyId: string, userId: string, accountsServer: string, t: TokenSet) {
     const box = this.requireBox();
     if (!t.refreshToken) throw new ZohoAuthError("Zoho did not return a refresh token. Reconnect and approve offline access.");
-    if (!t.apiDomain) throw new ZohoAuthError("Zoho did not return an API domain.");
+    if (!t.apiDomain || !isTrustedApiDomain(t.apiDomain)) throw new ZohoAuthError("Zoho did not return a recognised API domain.");
     const expires = new Date(Date.now() + (t.expiresInSec - 120) * 1000).toISOString();
     this.db
       .prepare(

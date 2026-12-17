@@ -13,7 +13,9 @@
     "user:add": "tsx --env-file-if-exists=.env server/src/scripts/add-user.ts",
     "fixtures": "tsx scripts/make-fixtures.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "backup": "tsx --env-file-if-exists=.env server/src/scripts/backup.ts",
+    "e2e:phone": "node e2e/phone-flow.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",

@@ -9,6 +9,10 @@ import type { Services } from "./app.js";
 export function createServices(cfg: Config, overrides: Partial<Services> & { db?: DB } = {}): Services {
   const db = overrides.db ?? openDb(path.join(cfg.dataDir, "app.db"));
   migrate(db);
+  // Recover from a crash/restart during extraction: keep the photo, let the user retry or type details.
+  db.prepare(
+    "UPDATE drafts SET status = 'extraction_failed', extraction_error = 'Extraction was interrupted. Your photo is saved; try again or type the details.' WHERE status = 'extracting'",
+  ).run();
   const extractor: Extractor =
     overrides.extractor ??
     (cfg.EXTRACTION_MODE === "claude" ? new ClaudeExtractor(cfg.ANTHROPIC_MODEL, cfg.ANTHROPIC_EFFORT, cfg.EXTRACTION_TIMEOUT_MS) : new DemoExtractor());

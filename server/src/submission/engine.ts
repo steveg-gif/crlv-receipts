@@ -342,7 +342,8 @@ export async function submitDraft(deps: SubmissionDeps, args: { company: Company
         } catch (e) {
           update(db, sub.id, { state: "attach_failed", attachment_status: "failed", last_error: safeMessage(e) });
           audit(db, { companyId: company.id, userId, draftId: draft.id, type: "attachment_failed", detail: { recordId: sub.zoho_record_id, error: safeMessage(e) } });
-          message = `The ${sub.workflow} was created in Zoho (${sub.zoho_record_number ?? sub.zoho_record_id}) but the image did not attach. Use “Retry attachment”. The ${sub.workflow} will not be created again.`;
+          const where = sub.posting_mode === "demo" ? "as a DEMO record (not in Zoho)" : "in Zoho";
+          message = `The ${sub.workflow} was created ${where} (${sub.zoho_record_number ?? sub.zoho_record_id}) but the image did not attach. Use “Retry attachment”. The ${sub.workflow} will not be created again.`;
           break;
         }
         continue;

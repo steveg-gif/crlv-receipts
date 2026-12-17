@@ -343,7 +343,7 @@ export function computeFlags(f: DraftForm, ctx: ReviewContext): Flag[] {
       code: "uncertain",
       severity: "info",
       requiresAck: false,
-      message: `Check carefully, the reader was unsure about: ${ex.uncertainFields.join(", ")}.`,
+      message: `Check carefully, the reader was unsure about: ${ex.uncertainFields.map((f) => f.replace(/^printed_/, "printed ").replace(/_/g, " ")).join(", ")}.`,
     });
   }
   for (const w of ex?.warnings ?? []) {
