@@ -1,0 +1,31 @@
+{
+  "_comment": "DEMO FIXTURE built from the values described in the build brief for sample 1000181978.jpg. Test sample only, not a live CRLV/Nationwide transaction.",
+  "document_type": "tax_invoice",
+  "supplier_name": "PMH Group of Companies (Pty) Ltd",
+  "supplier_vat_number": null,
+  "customer_name": "Marble Hall Citrus (Pty) Ltd",
+  "document_date": "2026-09-07",
+  "document_time": null,
+  "due_date": "2026-09-07",
+  "due_on_receipt": true,
+  "reference": "INV-007299",
+  "purchase_order": "#3376",
+  "currency": "ZAR",
+  "description": "Labour: Marrick Hykes",
+  "printed_subtotal": "87.50",
+  "printed_vat_amount": "13.13",
+  "printed_total": "100.63",
+  "printed_amount_tendered": null,
+  "printed_balance_due": "100.63",
+  "handwriting_present": true,
+  "handwritten_tip": null,
+  "handwritten_total": null,
+  "handwritten_notes": "Signature or handwritten marking (does not establish payment)",
+  "line_items": [
+    { "description": "Labour: Marrick Hykes", "quantity": "0.25", "unit_price": "350.00", "amount": "87.50" }
+  ],
+  "payment_wording": "Balance due R100.63",
+  "pro_forma_wording": false,
+  "uncertain_fields": [],
+  "warnings": []
+}
