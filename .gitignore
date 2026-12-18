@@ -8,3 +8,4 @@ test-results/
 # Never commit real financial documents. Only synthetic fixtures live in fixtures/images.
 receipts/
 samples-private/
+.handover/
