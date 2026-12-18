@@ -86,7 +86,12 @@ Live posting stays **off** for every company until an admin has connected Zoho, 
 
 1. **Host over HTTPS** (needed for camera access, installation and secure cookies). Run `npm run build && npm start` behind a reverse proxy (Caddy/nginx) on one instance; SQLite expects a single server process. **Do not deploy publicly without Steve's approval.**
 2. **Create `.env`** from `.env.example`. Generate `TOKEN_ENCRYPTION_KEY` with the command in that file.
-3. **AI:** set `EXTRACTION_MODE=claude` and `ANTHROPIC_API_KEY` (from the Claude Console). Extract the two real samples and compare against the expected values in `server/test/money-review.test.ts`.
+3. **AI:** set `EXTRACTION_MODE=claude` and `ANTHROPIC_API_KEY` (from the Claude Console) in `.env`. Before going further, run real extraction on the two samples and compare with the brief's expected values:
+   ```bash
+   npm run try:extract -- /path/to/1000186994.jpg --expect spur-slip
+   npm run try:extract -- /path/to/1000181978.jpg --expect pmh-invoice
+   ```
+   It prints the extraction, the reconciliation checks, the flags for each company, and PASS/FAIL per expected value. Nothing is stored or posted. Handwritten amounts and the slip reference are "appears to be" values in the brief, so check any FAIL against the image before changing code. Run this on your own machine or the app server: an Anthropic key can't be stored as a cloud-session network secret.
 4. **Zoho API client:** at <https://api-console.zoho.com> create a *Server-based Application* with multi-DC enabled. Set the redirect URI to `https://<your-host>/api/zoho/callback`, then copy the client id and secret into `.env`.
 5. **Users:** `npm run seed`, then `npm run user:add` for each person (`--role admin` for whoever manages Zoho settings).
 6. **Per company** (sign in as admin → *Setup*):

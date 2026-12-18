@@ -15,7 +15,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "backup": "tsx --env-file-if-exists=.env server/src/scripts/backup.ts",
-    "e2e:phone": "node e2e/phone-flow.mjs"
+    "e2e:phone": "node e2e/phone-flow.mjs",
+    "try:extract": "tsx --env-file-if-exists=.env scripts/try-extraction.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",
